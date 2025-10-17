@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRANSPRO 시스템 구성도</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', -apple-system, sans-serif;
+            background: #f8f9fa;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            padding: 35px;
+            max-width: 1600px;
+            width: 100%;
+        }
+        
+        .title {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4a90e2;
+        }
+        
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* 최상위 시스템 */
+        .top-system {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 12px rgba(74, 144, 226, 0.2);
+        }
+        
+        /* 연계 시스템 */
+        .external-system {
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.2);
+            margin: 8px 0;
+        }
+        
+        /* 내부 시스템들 */
+        .internal-systems {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .internal-system {
+            background: #51cf66;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 13px;
+            box-shadow: 0 2px 6px rgba(81, 207, 102, 0.2);
+            min-width: 110px;
+            text-align: center;
+        }
+        
+        /* 메인 분기 영역 - 서비스와 설정을 포함 */
+        .main-services-container {
+            display: flex;
+            gap: 40px;
+            width: 100%;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+        
+        /* 서비스 그룹 (서비스 + 하위 3개) */
+        .service-group-container {
+            flex: 1;
+            max-width: 900px;
+        }
+        
+        /* 설정 그룹 */
+        .config-group-container {
+            flex: 0 0 250px;
+        }
+        
+        /* 섹션 헤더 (서비스, 설정) */
+        .section-header {
+            background: #495057;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(73, 80, 87, 0.15);
+        }
+        
+        /* 서비스 하위 모듈들 컨테이너 */
+        .service-modules-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        /* 모듈 그룹 */
+        .module-group {
+            flex: 1;
+            min-width: 200px;
+            max-width: 280px;
+            background: #fafbfc;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border: 1px solid #e9ecef;
+        }
+        
+        .module-header {
+            padding: 11px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: white;
+        }
+        
+        /* 항공 색상 */
+        .air-header {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+        }
+        
+        /* 해상 색상 */
+        .ocean-header {
+            background: linear-gradient(135deg, #20c997, #17a085);
+        }
+        
+        /* 내륙 색상 */
+        .inland-header {
+            background: linear-gradient(135deg, #9775fa, #7950f2);
+        }
+        
+        /* 설정 색상 */
+        .config-header {
+            background: linear-gradient(135deg, #fd7e14, #e8590c);
+        }
+        
+        .module-items {
+            padding: 10px;
+            background: white;
+        }
+        
+        .module-item {
+            background: #f8f9fa;
+            padding: 7px 11px;
+            margin: 4px 0;
+            border-radius: 4px;
+            font-size: 11px;
+            text-align: center;
+            color: #495057;
+            border-left: 3px solid;
+            transition: all 0.2s;
+        }
+        
+        .module-item:hover {
+            background: #e9ecef;
+            transform: translateX(3px);
+        }
+        
+        /* 특별 항목 스타일 */
+        .special-item {
+            background: #fff5f5;
+            font-weight: 600;
+            color: #c92a2a;
+        }
+        
+        .special-item:hover {
+            background: #ffe3e3;
+        }
+        
+        /* 항공 모듈 아이템 */
+        .air-item {
+            border-left-color: #4a90e2;
+        }
+        
+        /* 해상 모듈 아이템 */
+        .ocean-item {
+            border-left-color: #20c997;
+        }
+        
+        .ocean-item.special-item {
+            border-left-color: #ff6b6b;
+        }
+        
+        /* 내륙 모듈 아이템 */
+        .inland-item {
+            border-left-color: #9775fa;
+        }
+        
+        .inland-item.special-item {
+            border-left-color: #ff6b6b;
+        }
+        
+        /* 설정 모듈 아이템 */
+        .config-item {
+            border-left-color: #fd7e14;
+        }
+        
+        /* 연결선 */
+        .connector {
+            width: 2px;
+            height: 20px;
+            background: #adb5bd;
+            margin: 0 auto;
+        }
+        
+        /* 분기 연결선 */
+        .branch-connector {
+            position: relative;
+            height: 30px;
+            width: 60%;
+            margin: 0 auto;
+        }
+        
+        .branch-connector::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: #adb5bd;
+        }
+        
+        .branch-connector::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: #adb5bd;
+        }
+        
+        .branch-line-left,
+        .branch-line-right {
+            position: absolute;
+            top: 15px;
+            width: 2px;
+            height: 15px;
+            background: #adb5bd;
+        }
+        
+        .branch-line-left {
+            left: 20%;
+        }
+        
+        .branch-line-right {
+            right: 20%;
+        }
+        
+        /* 범례 */
+        .legend {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px solid #e9ecef;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #6c757d;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 12px;
+            border-radius: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        /* 특별 항목 범례 */
+        .legend-special {
+            background: #fff5f5;
+            border: 1px solid #ff6b6b;
+        }
+        
+        /* 반응형 디자인 */
+        @media (max-width: 1200px) {
+            .main-services-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            
+            .config-group-container {
+                max-width: 900px;
+                width: 100%;
+            }
+            
+            .service-modules-container {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .service-modules-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .module-group {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">TRANSPRO 업무 시스템 구성도</h1>
+        
+        <div class="org-chart">
+            <!-- 최상위 시스템 -->
+            <div class="top-system">TRANSPRO</div>
+            
+            <div class="connector"></div>
+            
+            <!-- 로그인 전 화면 -->
+            <div class="external-system">메인화면 (로그인 전)</div>
+            
+            <div class="connector"></div>
+            
+            <!-- 내부 시스템들 -->
+            <div class="internal-systems">
+                <div class="internal-system">회사 홈페이지</div>
+                <div class="internal-system">로그인창</div>
+                <div class="internal-system">서비스 소개</div>
+                <div class="internal-system">공지사항</div>
+            </div>
+            
+            <div class="connector"></div>
+            
+            <!-- 로그인 후 화면 -->
+            <div class="external-system">메인화면 (로그인 후)</div>
+            
+            <!-- 분기 연결선 -->
+            <div class="branch-connector">
+                <div class="branch-line-left"></div>
+                <div class="branch-line-right"></div>
+            </div>
+            
+            <!-- 서비스와 설정 같은 레벨에 배치 -->
+            <div class="main-services-container">
+                <!-- 서비스 그룹 -->
+                <div class="service-group-container">
+                    <div class="section-header">서비스</div>
+                    
+                    <div class="service-modules-container">
+                        <!-- 항공 모듈 -->
+                        <div class="module-group">
+                            <div class="module-header air-header">항공</div>
+                            <div class="module-items">
+                                <div class="module-item air-item">TOTAL</div>
+                                <div class="module-item air-item">SHPREO</div>
+                                <div class="module-item air-item">INVOIC</div>
+                                <div class="module-item air-item">PKGLST</div>
+                                <div class="module-item air-item">AWBADV</div>
+                                <div class="module-item air-item">SHPNTC</div>
+                                <div class="module-item air-item">PODDLY</div>
+                                <div class="module-item air-item">FREINV</div>
+                                <div class="module-item air-item">GENRES</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 해상 모듈 -->
+                        <div class="module-group">
+                            <div class="module-header ocean-header">해상</div>
+                            <div class="module-items">
+                                <div class="module-item ocean-item special-item">TOTAL</div>
+                                <div class="module-item ocean-item">POTINF</div>
+                                <div class="module-item ocean-item special-item">BOKREO</div>
+                                <div class="module-item ocean-item special-item">BOKCON</div>
+                                <div class="module-item ocean-item special-item">SHPREQ</div>
+                                <div class="module-item ocean-item special-item">INVOIC</div>
+                                <div class="module-item ocean-item">PKGLST</div>
+                                <div class="module-item ocean-item special-item">BLADVI</div>
+                                <div class="module-item ocean-item">STFLST</div>
+                                <div class="module-item ocean-item">FREINV</div>
+                                <div class="module-item ocean-item special-item">GENRES</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 내륙 모듈 -->
+                        <div class="module-group">
+                            <div class="module-header inland-header">내륙</div>
+                            <div class="module-items">
+                                <div class="module-item inland-item">TOTAL</div>
+                                <div class="module-item inland-item">OUTORD</div>
+                                <div class="module-item inland-item">OUTNTC</div>
+                                <div class="module-item inland-item">CNTINP</div>
+                                <div class="module-item inland-item">LICINF</div>
+                                <div class="module-item inland-item">CGAINF</div>
+                                <div class="module-item inland-item">FREINV</div>
+                                <div class="module-item inland-item">GENRES</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 설정 그룹 -->
+                <div class="config-group-container">
+                    <div class="section-header">설정</div>
+                    
+                    <div class="module-group">
+                        <div class="module-header config-header">시스템 관리</div>
+                        <div class="module-items">
+                            <div class="module-item config-item">Mailbox Mgt</div>
+                            <div class="module-item config-item">User Mgt</div>
+                            <div class="module-item config-item">S/R Mark Mgt</div>
+                            <div class="module-item config-item">Doc Mark Mgt</div>
+                            <div class="module-item config-item">문서통계</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 범례 -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #4a90e2, #357abd);"></div>
+                <span>메인 시스템</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ff6b6b;"></div>
+                <span>로그인 화면</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #51cf66;"></div>
+                <span>기본 메뉴</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #4a90e2, #357abd);"></div>
+                <span>항공 서비스</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #20c997, #17a085);"></div>
+                <span>해상 서비스</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #9775fa, #7950f2);"></div>
+                <span>내륙 서비스</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(135deg, #fd7e14, #e8590c);"></div>
+                <span>설정 관리</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color legend-special"></div>
+                <span>주요 서비스</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
